@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Focus Monitor Report</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+color:white;
+text-align:center;
+}
+
+#card{
+background:rgba(255,255,255,0.08);
+padding:30px;
+width:500px;
+margin:80px auto;
+border-radius:20px;
+}
+
+h1{font-size:30px;}
+h2{margin-top:20px;}
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:80%;
+background:white;
+color:black;
+border-radius:10px;
+overflow:hidden;
+}
+
+th{
+background:#111;
+color:white;
+padding:10px;
+}
+
+td{padding:8px;}
+</style>
+
+</head>
+
+<body>
+
+<div id="card">
+
+<h1>📊 Focus Monitor Report</h1>
+
+<canvas id="chart"></canvas>
+
+<h2>📋 History</h2>
+
+<table id="table"></table>
+
+<h2 id="analysis"></h2>
+
+</div>
+
+<script>
+
+// 🔥 SAMPLE DATA (you can update later)
+let data = [
+    
+[1,1,"10:00"],
+[2,0,"10:01"],
+[3,3,"10:02"],
+[4,1,"10:03"],
+[5,0,"10:04"]
+];
+
+let labels=[];
+let values=[];
+let focusCount=0;
+
+let table=document.getElementById("table");
+
+table.innerHTML="<tr><th>ID</th><th>Idle</th><th>Time</th></tr>";
+
+data.forEach(row=>{
+table.innerHTML+=`<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td></tr>`;
+
+labels.push(row[2]);
+values.push(row[1]);
+
+if(row[1]<2) focusCount++;
+});
+
+let percent=Math.floor((focusCount/data.length)*100);
+
+document.getElementById("analysis").innerHTML=
+"🧠 Focus Score: "+percent+"%";
+
+new Chart(document.getElementById("chart"),{
+type:"line",
+data:{
+labels:labels,
+datasets:[{
+label:"Idle Time",
+data:values,
+borderColor:"#38bdf8",
+backgroundColor:"rgba(56,189,248,0.2)",
+fill:true
+}]
+}
+});
+
+</script>
+
+</body>
+</html>

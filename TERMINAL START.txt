@@ -1,0 +1,5 @@
+cd "C:\Users\hp\OneDrive\Desktop\vs code\FocusMonitor"
+python server.py
+
+cd "C:\Users\hp\OneDrive\Desktop\vs code\FocusMonitor"
+python tracker.py
